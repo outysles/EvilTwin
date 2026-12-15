@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>WiFi Giriş</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;min-height:100vh;display:flex;
+justify-content:center;align-items:center;padding:20px}
+.card{width:100%;max-width:380px;background:#fff;border-radius:16px;
+box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:hidden;text-align:center}
+.logo{padding:28px 20px 10px;display:flex;justify-content:center;align-items:center}
+.body{padding:10px 30px 30px}
+h2{font-size:20px;margin-bottom:6px}
+p.sub{font-size:13px;color:#888;margin-bottom:18px}
+input{width:100%;padding:13px 14px;margin:7px 0;border:1px solid #d8d8d8;
+border-radius:8px;font-size:15px;outline:none}
+input:focus{border-color:#444}
+button{width:100%;padding:13px;margin-top:12px;border:none;border-radius:8px;
+font-size:15px;font-weight:600;color:#fff;cursor:pointer}
+.foot{font-size:11px;color:#aaa;padding:0 20px 18px}
+.wifi-badge{display:inline-flex;align-items:center;gap:6px;background:#f2f2f2;
+color:#555;font-size:12px;padding:6px 12px;border-radius:20px;margin-bottom:14px}
+ body{background:linear-gradient(160deg,#003b7a 0%,#1a6fc4 100%);} </style></head>
+<body><div class="card">
+<div class="logo">
+  <svg width="50" height="50" viewBox="0 0 50 50">
+    <circle cx="25" cy="25" r="22" fill="#003b7a"/>
+    <text x="25" y="33" text-anchor="middle" fill="#fff" font-size="22">✈</text>
+  </svg>
+</div>
+<div class="body">
+  <div class="wifi-badge">📶 AIRPORT-FREE</div>
+  <h2>Ücretsiz Havalimanı WiFi</h2>
+  <p class="sub">Uçuşunuzu beklerken ücretsiz internetin tadını çıkarın.</p>
+  
+<form method="POST" action="/login">
+
+<input name="email" placeholder="Cep Telefonu / E-posta" required>
+<input name="password" type="password" placeholder="Şifre" required>
+<button style="background:#003b7a">Bağlan</button>
+</form>
+</div>
+<div class="foot">Süre sınırı: 60 dakika / oturum</div>
+</div></body></html>
