@@ -227,6 +227,34 @@ def get_portal_html(template):
     return TEMPLATES.get(template, TEMPLATES["generic"])
 
 
+# SSID içindeki anahtar kelime -> otomatik portal şablonu
+SSID_TEMPLATE_HINTS = [
+    ("turk telekom", "turk_telekom"), ("turktelekom", "turk_telekom"),
+    ("turk_telekom", "turk_telekom"), ("turk-telekom", "turk_telekom"),
+    ("ttwifi", "turk_telekom"), ("tt wifi", "turk_telekom"),
+    ("tt_wifi", "turk_telekom"), ("wifigo", "turk_telekom"),
+    ("turkcell", "turkcell"), ("superonline", "turkcell"),
+    ("vodafone", "vodafone"),
+    ("starbucks", "starbucks_wifi"),
+    ("otel", "hotel"), ("hotel", "hotel"), ("marriott", "hotel"),
+    ("hilton", "hotel"), ("resort", "hotel"),
+    ("airport", "airport"), ("havaliman", "airport"),
+    ("corp", "corporate"), ("sirket", "corporate"),
+    ("şirket", "corporate"), ("company", "corporate"),
+]
+
+
+def pick_template_for_ssid(ssid):
+    """SSID'ye bakarak uygun portal şablonunu tahmin eder; yoksa None."""
+    s = (ssid or "").lower().replace("-", " ").replace("_", " ")
+    if not s:
+        return None
+    for key, tpl in SSID_TEMPLATE_HINTS:
+        if key.replace("-", " ").replace("_", " ") in s:
+            return tpl
+    return None
+
+
 # Her şablonun adres çubuğunda görünecek gerçekçi alan adı.
 # dnsmasq tüm alan adlarını 10.0.0.1'e çevirdiği için bu adresler
 # sahte ağ içinde sorunsuz çalışır ve kurban gerçek site sanır.

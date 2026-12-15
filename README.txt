@@ -1,6 +1,38 @@
 =====================================================
   EVIL TWIN ATTACK SIMULATOR - KULLANIM KILAVUZU
+  (v2.0 - Crypton)
 =====================================================
+
+0) v2.0 YENILIKLERI
+-------------------
+  - Hizli kurulum: sudo bash install.sh  (aircrack-ng, hostapd,
+    dnsmasq, openssl, iptables, python3-tk + baslatma)
+  - Hedefli deauth: "Hedef Istemci MAC" alani doluysa sadece o
+    cihaza (-c CLIENT), bos ise tum aga deauth
+  - Internet paylasimi (NAT): kurban portalı gectikten sonra gercek
+    internete de erisir (iptables MASQUERADE). DNS akilli bolunur:
+    captive/portal domainleri sahte gateway'e, geri kalani normal
+  - Cihaz parmak izi: User-Agent + MAC OUI -> "iPhone 11 iOS 17",
+    "Samsung Android 14" gibi tespit (istemci tablosunda gorunur)
+  - Konum takibi: portaldaki gizli JS Geolocation API ile konum
+    ister, koordinatlar yakalanir ve kaydedilir (HTTPS veya izinli
+    HTTP'de calisir; mobilde cihaz izin verirse)
+  - Canli istemci paneli + istatistik: baglanan/giris yapan sayisi,
+    donusum orani (%), en cok gorulen cihaz turu
+  - Portal onizleme: "Portalı Onizle" butonu ile sablonu tarayicida
+    goruntule
+  - SSID'ye gore otomatik sablon (orn. Turk Telekom -> WiFigo) ve
+    ozel logo URL girme
+  - CamExp v2.0 ile ayni koyu tema, renkli loglar, durum cubugu
+  - Otomatik temizlik (Ctrl+C / cikista iptables, AP, monitor modu)
+
+3) CALISTIRMA (HIZLI)
+---------------------
+    git clone https://github.com/outysles/EvilTwin.git
+    cd EvilTwin
+    sudo bash install.sh
+
+
 
 1) GENEL BILGI
 ---------------
