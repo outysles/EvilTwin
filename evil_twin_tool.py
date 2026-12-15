@@ -349,10 +349,24 @@ bind-interfaces
 
     # ---------------- Fake Portal -----------------
     def _run_portal(self):
-        html = self._get_portal_html(self.portal_var.get())
+        label = self.portal_var.get()
+        label_to_key = {v: k for k, v in portals.TEMPLATE_LABELS.items()}
+        template = label_to_key.get(label, label)
+        html = portals.get_portal_html(template)
+        domain = portals.get_portal_domain(template)
+        self.log(f"🌐 Portal adresi: http://{domain}/")
 
         class PortalHandler(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
+                # Adres çubuğunda IP yerine marka alan adı görünsün:
+                # farklı bir Host ile gelirse 302 ile alan adına yönlendir.
+                host = (self.headers.get("Host") or "").split(":")[0]
+                if host != domain:
+                    self.send_response(302)
+                    self.send_header("Location", f"http://{domain}/")
+                    self.end_headers()
+                    self.wfile.write(b"")
+                    return
                 self.send_response(200)
                 self.send_header("Content-type", "text/html; charset=utf-8")
                 self.end_headers()

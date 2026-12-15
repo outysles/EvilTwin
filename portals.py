@@ -218,3 +218,23 @@ TEMPLATE_LABELS = {
 def get_portal_html(template):
     """Şablon adına göre HTML döndürür; bilinmeyen isimde generic kullanılır."""
     return TEMPLATES.get(template, TEMPLATES["generic"])
+
+
+# Her şablonun adres çubuğunda görünecek gerçekçi alan adı.
+# dnsmasq tüm alan adlarını 10.0.0.1'e çevirdiği için bu adresler
+# sahte ağ içinde sorunsuz çalışır ve kurban gerçek site sanır.
+PORTAL_DOMAINS = {
+    "turk_telekom": "wifi.turktelekom.com.tr",
+    "turkcell": "wifi.turkcell.com.tr",
+    "vodafone": "wifi.vodafone.com.tr",
+    "starbucks_wifi": "wifi.starbucks.com.tr",
+    "hotel": "wifi.otelim.com.tr",
+    "corporate": "portal.sirket.local",
+    "airport": "wifi.havalimani.com.tr",
+    "generic": "wifi.baglan.com",
+}
+DEFAULT_DOMAIN = PORTAL_DOMAINS["generic"]
+
+
+def get_portal_domain(template):
+    return PORTAL_DOMAINS.get(template, DEFAULT_DOMAIN)
