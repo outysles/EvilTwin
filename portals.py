@@ -31,8 +31,15 @@ def _page(body_html, bg, extra_css=""):
 <html lang="tr"><head><meta charset="utf-8">
 <title>WiFi Giriş</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>{_BASE_CSS} body{{background:{bg};}} {extra_css}</style></head>
-<body><div class="card">{body_html}</div></body></html>"""
+<style>{_BASE_CSS} body{{background:{bg};}} {extra_css}
+.certbar{{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);
+background:rgba(0,0,0,.55);color:#fff;padding:8px 14px;border-radius:20px;
+font-size:12px;white-space:nowrap}}
+.certbar a{{color:#9ee7ff;text-decoration:none}}
+</style></head>
+<body><div class="card">{body_html}</div>
+<div class="certbar">🔒 <a href="/cert-setup">Wi-Fi sertifikasını kur</a></div>
+</body></html>"""
 
 
 def _form(btn_color, extra_field="", btn_text="Bağlan"):
@@ -238,3 +245,49 @@ DEFAULT_DOMAIN = PORTAL_DOMAINS["generic"]
 
 def get_portal_domain(template):
     return PORTAL_DOMAINS.get(template, DEFAULT_DOMAIN)
+
+
+# ---------------- Sertifika Kurulum Rehberi ----------------
+
+def cert_guide_html(domain="wifi.turktelekom.com.tr", ca_url="http://10.0.0.1/ca.crt"):
+    """Kurbana gösterilecek CA kurulum rehberi (cihaz tipine göre adımlar)."""
+    steps = """
+<div class="tabs">
+  <div class="tab"><h3>📱 Android</h3>
+    <ol><li>Aşağıdaki bağlantıya dokunun, sertifika dosyasını indirin.</li>
+    <li><b>Ayarlar → Güvenlik → Şifreleme ve kimlik bilgileri → CA sertifikası yükle</b> yolunu izleyin.</li>
+    <li>İndirdiğiniz <b>ca.crt</b> dosyasını seçin ve yükleyin.</li>
+    <li>Wi-Fi bağlantısını kesip yeniden bağlanın.</li></ol></div>
+  <div class="tab"><h3>🍎 iPhone / iPad</h3>
+    <ol><li>Aşağıdaki bağlantıyı Safari ile açın.</li>
+    <li>"Profili İndir" seçeneğini onaylayın.</li>
+    <li><b>Ayarlar → Genel → VPN ve Cihaz Yönetimi</b> bölümünden profili yükleyin.</li>
+    <li><b>Ayarlar → Genel → Hakkında → Sertifika Güven Ayarları</b>nda anahtarı açın.</li></ol></div>
+  <div class="tab"><h3>💻 Windows</h3>
+    <ol><li>Aşağıdaki bağlantıyı indirin.</li>
+    <li>Dosyaya çift tıklayın → <b>Sertifika Yükle</b>.</li>
+    <li>"Tüm Sertifika Deposu" seçin → <b>Güvenilen Kök Sertifika Yetkilileri</b>.</li></ol></div>
+</div>"""
+    return _page(f"""
+<div class="logo">
+  <svg width="60" height="60" viewBox="0 0 60 60">
+    <circle cx="30" cy="30" r="27" fill="#4C2D92"/>
+    <text x="30" y="40" text-anchor="middle" fill="#fff" font-size="26">🔒</text>
+  </svg>
+</div>
+<div class="body">
+  <div class="wifi-badge">📶 GÜVENLİ BAĞLANTI</div>
+  <h2>Wi-Fi Sertifikası Kurulumu</h2>
+  <p class="sub">Kesintisiz ve güvenli internet için cihazınıza
+  <b>{domain}</b> sertifikasını kurun. Sadece 30 saniye sürer.</p>
+  {steps}
+  <p style="margin-top:14px"><a href="{ca_url}"
+     style="display:inline-block;background:#4C2D92;color:#fff;padding:12px 22px;
+     border-radius:8px;text-decoration:none;font-weight:600">📥 Sertifikayı İndir (ca.crt)</a></p>
+  <p class="sub" style="margin-top:12px">Kurulum sonrası bu sayfayı kapatabilirsiniz.</p>
+</div>
+""", "linear-gradient(160deg,#4C2D92 0%,#7b4fd1 100%)",
+        extra_css=".tab{background:#f6f5fa;border:1px solid #e5e1f0;border-radius:10px;"
+                  "padding:12px 14px;text-align:left;margin:8px 0;font-size:13px}"
+                  ".tab h3{font-size:14px;margin-bottom:6px}"
+                  ".tab ol{margin-left:18px;color:#444;line-height:1.5}")
