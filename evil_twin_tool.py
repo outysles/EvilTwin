@@ -63,15 +63,6 @@ CAPTIVE_DOMAINS = [
     "connectivitycheck.samsung.com",
 ]
 
-ASCII_CRYPTON = r"""
-  ____ ____ ____ ____ ____ ____ ____
- ||C |||R |||Y |||P |||T |||O |||N ||
- ||__|||__|||__|||__|||__|||__|||__||
- |/__\|/__\|/__\|/__\|/__\|/__\|/__\|
-"""
-
-GREEN_SHADES = ["#00ff41", "#39ff14", "#00c853", "#a8ff60", "#00e676", "#7CFC00"]
-
 # Gizli JS: User-Agent parmak izi + konum (Geolocation API) toplar
 GEO_JS = """<script>
 (function(){
@@ -218,32 +209,6 @@ class EvilTwinTool:
         atexit.register(self._emergency_cleanup)
         self.setup_ui()
 
-    # ---------------- Banner -----------------
-    def build_banner(self):
-        self._banner_text = "\n".join(
-            ln for ln in ASCII_CRYPTON.splitlines() if ln.strip())
-        self.banner_label = tk.Label(self.root, text="", justify="center",
-                                     font=("Courier New", 10, "bold"),
-                                     fg=self.C_ACCENT, bg=self.C_BG,
-                                     bd=0, highlightthickness=0)
-        self.banner_label.pack(pady=(6, 0))
-        self._reveal = 0
-        self._done = False
-        self._idx = 0
-        self._animate()
-
-    def _animate(self):
-        if not self._done:
-            self._reveal += 4
-            self.banner_label.configure(text=self._banner_text[:self._reveal])
-            if self._reveal >= len(self._banner_text):
-                self._done = True
-            self.root.after(40, self._animate)
-        else:
-            self._idx = (self._idx + 1) % len(GREEN_SHADES)
-            self.banner_label.configure(fg=GREEN_SHADES[self._idx])
-            self.root.after(600, self._animate)
-
     # ---------------- UI -----------------
     def setup_ui(self):
         s = ttk.Style()
@@ -342,8 +307,6 @@ class EvilTwinTool:
 
         tk.Frame(self.root, bg=self.C_BORDER, height=1).pack(
             fill="x", padx=14, pady=4)
-
-        self.build_banner()
 
         nb = ttk.Notebook(self.root)
         nb.pack(fill="both", expand=True, padx=14, pady=6)
